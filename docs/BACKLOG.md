@@ -29,6 +29,19 @@ housekeeping"), [`ROADMAP.md`](ROADMAP.md) ("After stage 2 is in use").
 
 Known and intended, no action: backup restore switches AI off (the key is kept).
 
+## Server sync and Claude connector
+
+Plan: [`CONNECTOR-PLAN.md`](CONNECTOR-PLAN.md) (owner decision 28.11.2026). One stage
+per branch + PR, in this order.
+
+| Item | Status | Notes |
+| ---- | ------ | ----- |
+| Stage 7: athlete profile (local, backup, OpenRouter inputs) | open | |
+| Stage 8: API Worker, D1/KV, passkey login, OAuth | open | Starts with a passkey spike; needs a Cloudflare token or dashboard steps from the owner |
+| Stage 9: sync (Dexie v3 outbox, `/api/sync`, first sync) | open | |
+| Stage 10: MCP read tools, connector in claude.ai | open | Owner adds the connector in the Team org settings |
+| Stage 11: drafts from Claude, draft inbox in the app | open | |
+
 ## GitHub and hosting housekeeping
 
 | Item | Status | Notes |

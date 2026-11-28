@@ -10,6 +10,7 @@ variable-length training cycles, bodyweight skills, AI planning via OpenRouter.
 - `docs/SPEC.md` — features, data model, calculations, AI contracts.
 - `docs/design/README.md` — design tokens and how to read the screen files in `docs/design/screens/`.
 - `docs/LEGACY-IMPORT.md` — migrating data from the old app.
+- `docs/CONNECTOR-PLAN.md` — planned server sync and Claude connector (stages 7–11).
 
 ## State of the repo
 All stages are implemented and live on Cloudflare Pages from `main`. The old app is
