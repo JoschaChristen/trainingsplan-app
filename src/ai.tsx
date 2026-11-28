@@ -229,7 +229,16 @@ export function summarize(d: Data) {
     actual,
     skills: d.skills,
     stages: d.stages,
+    profile: profileForAi(d),
   };
+}
+// The athlete profile is written for planning, so all of it is sent; only
+// the bookkeeping fields are left out.
+function profileForAi(d: Data) {
+  const p = d.profile[0];
+  if (!p) return undefined;
+  const { id: _id, updatedAt: _updatedAt, ...rest } = p;
+  return rest;
 }
 export function validateAdjustments(
   items: z.infer<typeof adjustmentSchema>[],
@@ -532,8 +541,8 @@ export function AiPage() {
         </div>
         <p>
           Die App übermittelt eine Zusammenfassung von Übungen, Bestwerten,
-          Plänen und Trainingsleistung an OpenRouter. Der Vorschlag ändert noch
-          nichts an deinem Training.
+          Plänen, Trainingsleistung und deinem Athletenprofil an OpenRouter. Der
+          Vorschlag ändert noch nichts an deinem Training.
         </p>
         {!settings.aiEnabled ||
         !settings.openRouterApiKey ||

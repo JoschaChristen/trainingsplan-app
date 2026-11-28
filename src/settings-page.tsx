@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { Download, Upload, Sparkles, ExternalLink } from "lucide-react";
+import {
+  Download,
+  Upload,
+  Sparkles,
+  ExternalLink,
+  UserRound,
+} from "lucide-react";
+import { Link } from "react-router-dom";
 import { db } from "./db";
 import {
   Header,
@@ -35,7 +42,7 @@ import {
 } from "./import-export";
 import { beginOAuth, testConnection } from "./ai";
 export function SettingsPage() {
-  const { settings } = useApp(),
+  const { data, settings } = useApp(),
     { busy, run } = useAction(),
     notify = useNotice(),
     [incoming, setIncoming] = useState<Data>(),
@@ -71,6 +78,13 @@ export function SettingsPage() {
   return (
     <>
       <Header title="Einstellungen" back="/" />
+      <Link className="card" to="/profile">
+        <div className="row">
+          <h2>Athletenprofil</h2>
+          <UserRound />
+        </div>
+        <p>{settingsProfileHint(data.profile[0]?.updatedAt)}</p>
+      </Link>
       <Card>
         <h2>Backup & Übernahme</h2>
         <p>
@@ -396,4 +410,9 @@ function ImportCounts({ data }: { data: Data }) {
       </div>
     </div>
   );
+}
+function settingsProfileHint(updatedAt: string | undefined) {
+  return updatedAt
+    ? `Ziele, Können und Trainingsrahmen · Zuletzt geändert: ${formatDate(updatedAt.slice(0, 10))}`
+    : "Noch leer. Erfasse Ziele, Können und Trainingsrahmen für bessere Vorschläge.";
 }

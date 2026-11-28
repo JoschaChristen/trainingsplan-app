@@ -99,7 +99,7 @@ with the zod schemas from `src/model.ts` (the Worker imports shared code from `s
 
 ### 4.2 Sync protocol
 
-- **Dexie schema v3 (additive):** tables `outbox` (key `tbl:id`) and `syncMeta`.
+- **Dexie schema v4 (additive):** tables `outbox` (key `tbl:id`) and `syncMeta`.
   Dexie hooks on the synced tables record every create/update/delete in `outbox`
   inside the same transaction. Existing row shapes and the backup format do not
   change.
@@ -150,7 +150,7 @@ them on accept.
 
 ### 5.3 Drafts in the app
 
-- New synced table `drafts` (Dexie v3, additive): `{id, kind: 'session' |
+- New synced table `drafts` (Dexie v4 or later, additive): `{id, kind: 'session' |
   'profile', payload, source: 'claude', createdAt, status: 'open' | 'accepted' |
   'rejected'}`.
 - Übersicht shows "Entwürfe von Claude (n)". The draft screen shows the session like a
@@ -175,9 +175,9 @@ sync). Only what the app cannot derive from the logs:
 - schedule: days per week, minutes per session, preferred days
 - free notes
 
-Screen under Einstellungen (or its own tab, decided in the stage PR). The profile is
-also added to the inputs of the existing OpenRouter features (§6.1, §6.6), so the
-in-app AI benefits too.
+Screen `/profile`, linked from Einstellungen. The profile is also added to the input
+of every existing OpenRouter feature, so the in-app AI benefits too. Implemented in
+stage 7; details in SPEC §2 and §4.8.
 
 ## 7. Stages
 
@@ -185,9 +185,9 @@ One stage = one branch + PR, merged before the next starts (as in ROADMAP.md).
 
 | Stage | Content | Owner steps |
 | ----- | ------- | ----------- |
-| 7 | Athlete profile (local), backup v-bump with old-format import still accepted, profile in OpenRouter inputs | Fill in profile on the phone |
+| 7 | Athlete profile (local), part of the backup (older backups without it stay valid), profile in OpenRouter inputs | Fill in profile on the phone |
 | 8 | Worker skeleton: wrangler config, D1 + KV, login (passkey spike first, fallback password), OAuth provider, health check; preview Worker with its own D1 | Create Cloudflare API token (§8.1) or click the resources in the dashboard; register the passkey with the setup token; store recovery code |
-| 9 | Sync: Dexie v3 outbox, `/api/sync`, app login as OAuth client, sync status in Einstellungen, first-sync flow | Export backup, log in, run first sync, check data on a second browser |
+| 9 | Sync: Dexie v4 outbox, `/api/sync`, app login as OAuth client, sync status in Einstellungen, first-sync flow | Export backup, log in, run first sync, check data on a second browser |
 | 10 | MCP read tools (`get_*`, `list_exercises`) | Add connector in claude.ai (§8.2), connect, ask Claude about own data on web and Android |
 | 11 | Drafts: `create_session_draft`, `propose_profile_update`, `list_drafts`, draft inbox in the app | Send a workout screenshot in the Claude app, accept the draft in the app |
 

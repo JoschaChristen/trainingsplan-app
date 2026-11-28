@@ -404,7 +404,8 @@ describe("schema migration", () => {
     const d = await readData(v2);
     expect(d.sessions).toEqual([{ id: "old", date: "2026-11-01" }]);
     expect(d.blocks).toEqual([]);
-    expect(v2.verno).toBe(2);
+    expect(d.profile).toEqual([]);
+    expect(v2.verno).toBe(3);
     await v2.delete();
   });
 });
