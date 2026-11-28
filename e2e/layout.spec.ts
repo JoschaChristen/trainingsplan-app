@@ -18,6 +18,7 @@ const routes = [
   "/exercises",
   "/exercises/new",
   "/settings",
+  "/profile",
   "/ai",
   "/does-not-exist",
 ];
@@ -78,6 +79,11 @@ for (const width of [360, 390, 430]) {
       const sessionId = (await dump(page)).sessions[0] as { id: string };
       const dynamic = ["/history/" + sessionId.id];
       for (const route of dynamic) await expectClean(page, route);
+      // Profile with one goal and one ability row (date, select and chips).
+      await open(page, "/profile");
+      await page.getByRole("button", { name: "Ziel hinzufügen" }).click();
+      await page.getByRole("button", { name: "Eintrag hinzufügen" }).click();
+      await expectClean(page, null);
       await startFreeSessionWith(page, "Kniebeuge");
       await addExercise(page, "L-Sit");
       await addExercise(page, "Klimmzug mit Zusatzgewicht");

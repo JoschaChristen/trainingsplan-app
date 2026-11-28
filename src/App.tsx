@@ -26,6 +26,7 @@ import { Training } from "./training-page";
 import { Cycles, CycleEditor } from "./cycles-page";
 import { BlockProgress, Progress, Skills } from "./progress-page";
 import { SettingsPage } from "./settings-page";
+import { ProfilePage } from "./profile-page";
 import { AiPage, finishOAuth } from "./ai";
 function Shell() {
   const data = useData(),
@@ -111,6 +112,7 @@ function Shell() {
             <Route path="/exercises/new" element={<ExerciseEditor />} />
             <Route path="/exercises/:id" element={<ExerciseEditor />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/ai" element={<AiPage />} />
             <Route
               path="*"

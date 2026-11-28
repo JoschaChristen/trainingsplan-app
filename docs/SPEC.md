@@ -190,6 +190,18 @@ interface Settings {            // single row, id = 'settings'
   openRouterModel?: string;
   lastBackupAt?: string;
 }
+
+interface Profile {             // athlete profile (schema version 3), single row, id = 'profile'
+  goals: { id: string; text: string; targetDate?: string; priority: 'high' | 'medium' | 'low' }[];
+  abilities: { id: string; text: string; status: 'can' | 'building' | 'not_yet' }[];
+  limitations?: string;
+  equipment?: string;
+  daysPerWeek?: number;         // 1–7
+  minutesPerSession?: number;   // 5–600
+  preferredDays: ('mo' | 'di' | 'mi' | 'do' | 'fr' | 'sa' | 'so')[];
+  notes?: string;
+  updatedAt: string;
+}
 ```
 
 Indexes to add at minimum: `SetLog: exerciseId, date, sessionExerciseId`,
@@ -339,6 +351,9 @@ Visual reference: `docs/design/` (read its README first).
 ### 4.8 Einstellungen (from a gear icon on Übersicht)
 - 1RM formula, bar weight, plates, default rest time.
 - KI: connect OpenRouter (6.0), model choice, "KI-Funktionen aus" switch.
+- Athletenprofil (`/profile`): goals with optional date and priority, abilities with
+  status (Kann ich / Im Aufbau / Noch nicht), days per week, minutes per session,
+  preferred days, limitations, equipment, notes. Empty rows are dropped on save.
 - Daten: Export (JSON), Import (JSON backup or legacy export), last backup date,
   reminder if last backup > 14 days.
 
@@ -348,7 +363,8 @@ Visual reference: `docs/design/` (read its README first).
 
 - **Export:** one JSON file `{ format: 'trainingsplan-backup', version, exportedAt, data: {table: rows[]} }`.
   Exclude `openRouterApiKey` by default. Use Web Share API with a File where available
-  (iOS share sheet → Files), fallback to download.
+  (iOS share sheet → Files), fallback to download. Tables added later (`blocks`,
+  `profile`) are optional on import, so older backups stay valid without a version bump.
 - **Import backup:** validate (zod), preview counts, then replace-all or merge-by-id.
 - **Import legacy:** see `docs/LEGACY-IMPORT.md`.
 - Ask the browser for persistent storage (`navigator.storage.persist()`) on first launch.
@@ -370,6 +386,7 @@ Visual reference: `docs/design/` (read its README first).
 - Every call: system prompt in English, user data as compact JSON, **structured output**
   (JSON schema / `response_format`), validated with zod. Invalid → one retry, then show
   an error. All runs stored in `AiRun`.
+- Every input includes the athlete profile (without `id` / `updatedAt`) when one exists.
 - The AI never returns kg directly for 1RM-tracked exercises; it returns `pct` (or
   `kg` only for non-1RM exercises), and the app computes and rounds.
 - Every suggestion is shown as a diff ("102.5 kg → 105 kg") with Übernehmen / Plan

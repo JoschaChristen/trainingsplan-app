@@ -187,6 +187,33 @@ export const settingsSchema = z.object({
   aiEnabled: z.boolean().default(false),
   lastBackupAt: text.optional(),
 });
+// Athlete profile: what the app cannot derive from the logs (single row).
+export const weekdays = ["mo", "di", "mi", "do", "fr", "sa", "so"] as const;
+export const goalPriorities = ["high", "medium", "low"] as const;
+export const abilityStatuses = ["can", "building", "not_yet"] as const;
+export const goalSchema = z.object({
+  id,
+  text: text.min(1),
+  targetDate: date.optional(),
+  priority: z.enum(goalPriorities),
+});
+export const abilitySchema = z.object({
+  id,
+  text: text.min(1),
+  status: z.enum(abilityStatuses),
+});
+export const profileSchema = z.object({
+  id: z.literal("profile"),
+  goals: z.array(goalSchema).max(30),
+  abilities: z.array(abilitySchema).max(100),
+  limitations: text.optional(),
+  equipment: text.optional(),
+  daysPerWeek: integer.min(1).max(7).optional(),
+  minutesPerSession: integer.min(5).max(600).optional(),
+  preferredDays: z.array(z.enum(weekdays)).max(7),
+  notes: text.optional(),
+  updatedAt: text,
+});
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type Session = z.infer<typeof sessionSchema>;
 export type SessionExercise = z.infer<typeof sessionExerciseSchema>;
@@ -201,6 +228,9 @@ export type SkillStage = z.infer<typeof stageSchema>;
 export type AiRun = z.infer<typeof aiRunSchema>;
 export type Settings = z.infer<typeof settingsSchema>;
 export type Block = z.infer<typeof blockSchema>;
+export type Goal = z.infer<typeof goalSchema>;
+export type Ability = z.infer<typeof abilitySchema>;
+export type Profile = z.infer<typeof profileSchema>;
 export const dataSchema = z.object({
   exercises: z.array(exerciseSchema),
   sessions: z.array(sessionSchema),
@@ -217,6 +247,8 @@ export const dataSchema = z.object({
   settings: z.array(settingsSchema).max(1),
   // Added after the first release: older backups have no blocks.
   blocks: z.array(blockSchema).default([]),
+  // Added with the athlete profile: older backups have none.
+  profile: z.array(profileSchema).max(1).default([]),
 });
 export type Data = z.infer<typeof dataSchema>;
 export const defaults: Settings = {
@@ -250,6 +282,7 @@ export const emptyData = (): Data => ({
   aiRuns: [],
   settings: [],
   blocks: [],
+  profile: [],
 });
 export const dateAdd = (d: string, days: number) =>
   new Date(Date.parse(d + "T12:00:00Z") + days * 86400000)

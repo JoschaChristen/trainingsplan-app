@@ -16,6 +16,7 @@ export class TrainingDB extends Dexie {
   aiRuns!: Table<Data["aiRuns"][number], string>;
   settings!: Table<Settings, string>;
   blocks!: Table<Data["blocks"][number], string>;
+  profile!: Table<Data["profile"][number], string>;
   constructor(name = "TrainingsplanV2") {
     super(name);
     this.version(1).stores({
@@ -35,6 +36,8 @@ export class TrainingDB extends Dexie {
     });
     // Additive: workout blocks (EMOM, AMRAP, For Time).
     this.version(2).stores({ blocks: "id,sessionId" });
+    // Additive: athlete profile (single row, id "profile").
+    this.version(3).stores({ profile: "id" });
   }
 }
 export const db = new TrainingDB();
