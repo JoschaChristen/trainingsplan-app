@@ -12,3 +12,4 @@ playwright-report/
 trainingsplan-export-*.json
 trainingsplan-backup-*.json
 *.log
+.wrangler/

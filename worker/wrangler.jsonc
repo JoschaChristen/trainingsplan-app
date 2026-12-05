@@ -1,0 +1,28 @@
+// API Worker: login (passkey), OAuth for the app and the Claude connector,
+// later sync and MCP. See docs/CONNECTOR-PLAN.md. Ids and the public origin
+// are filled in when the Cloudflare resources exist (stage 8 setup).
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "trainingsplan-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "PUBLIC_ORIGIN": "https://trainingsplan-api.example.workers.dev",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "trainingsplan",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" },
+  ],
+  // Daily sweep of expired OAuth records.
+  "triggers": { "crons": ["17 3 * * *"] },
+}

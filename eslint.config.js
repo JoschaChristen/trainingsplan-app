@@ -12,6 +12,8 @@ export default tseslint.config(
       "coverage",
       "playwright-report",
       "test-results",
+      "**/.wrangler",
+      "worker/worker-configuration.d.ts",
     ],
   },
   js.configs.recommended,
@@ -26,7 +28,12 @@ export default tseslint.config(
     },
   },
   {
-    files: ["e2e/**/*.ts", "*.config.{js,ts}", "scripts/**/*.mjs"],
+    files: [
+      "e2e/**/*.ts",
+      "worker/e2e/**/*.ts",
+      "*.config.{js,ts}",
+      "scripts/**/*.mjs",
+    ],
     languageOptions: { globals: globals.node },
   },
   {

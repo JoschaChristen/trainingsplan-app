@@ -36,7 +36,7 @@ per branch + PR, in this order.
 
 | Item | Status | Notes |
 | ---- | ------ | ----- |
-| Stage 8: API Worker, D1/KV, passkey login, OAuth | open | Starts with a passkey spike; needs a Cloudflare token or dashboard steps from the owner |
+| Stage 8: API Worker, D1/KV, passkey login, OAuth | in review | Branch `ccr-3627a771-54ozvp`; owner registers the passkey on the deployed Worker |
 | Stage 9: sync (Dexie v4 outbox, `/api/sync`, first sync) | open | |
 | Stage 10: MCP read tools, connector in claude.ai | open | Owner adds the connector in the Team org settings |
 | Stage 11: drafts from Claude, draft inbox in the app | open | |

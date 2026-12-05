@@ -65,12 +65,15 @@ Consequences:
 - Preferred: **passkey** (WebAuthn) with `@simplewebauthn/server`; the passkey's
   relying party is the Worker's host. Stored in D1.
 - First registration only with a one-time setup token (Worker secret
-  `SETUP_TOKEN`); afterwards registration of further passkeys only when logged in.
+  `SETUP_TOKEN`). Afterwards `/setup` only accepts the recovery code, and a passkey
+  registered with it replaces all earlier ones. Phone passkeys sync through the
+  platform's password manager, so one passkey is enough for now; adding a second one
+  while logged in can follow if needed.
 - **Recovery code**: shown once at setup, stored hashed; the owner keeps it in a
   password manager. Without it, a lost phone means a lost login (the data stays in D1
   and in local backups).
-- Fallback if passkeys do not work on Workers (see §9, spike): password hashed with
-  PBKDF2 via WebCrypto plus the recovery code.
+- Passkeys work in workerd (stage 8: verified locally with a virtual authenticator in
+  `worker/e2e/auth.spec.ts`), so the password fallback is not built.
 - Login attempts rate-limited per IP.
 
 ## 4. Data on the server and sync
@@ -186,7 +189,7 @@ One stage = one branch + PR, merged before the next starts (as in ROADMAP.md).
 | Stage | Content | Owner steps |
 | ----- | ------- | ----------- |
 | 7 | Athlete profile (local), part of the backup (older backups without it stay valid), profile in OpenRouter inputs | Fill in profile on the phone |
-| 8 | Worker skeleton: wrangler config, D1 + KV, login (passkey spike first, fallback password), OAuth provider, health check; preview Worker with its own D1 | Create Cloudflare API token (§8.1) or click the resources in the dashboard; register the passkey with the setup token; store recovery code |
+| 8 | Worker skeleton: wrangler config, D1 + KV, passkey login with setup token and recovery code, OAuth provider (DCR + CIMD), `/api/me`, health check, nightly purge (cron); worker e2e in CI. A preview Worker with its own D1 moves to stage 9, when there is data to protect | Create Cloudflare API token (§8.1) or click the resources in the dashboard; register the passkey with the setup token; store recovery code |
 | 9 | Sync: Dexie v4 outbox, `/api/sync`, app login as OAuth client, sync status in Einstellungen, first-sync flow | Export backup, log in, run first sync, check data on a second browser |
 | 10 | MCP read tools (`get_*`, `list_exercises`) | Add connector in claude.ai (§8.2), connect, ask Claude about own data on web and Android |
 | 11 | Drafts: `create_session_draft`, `propose_profile_update`, `list_drafts`, draft inbox in the app | Send a workout screenshot in the Claude app, accept the draft in the app |
@@ -205,9 +208,10 @@ inferred, not documented as a set): Account → Workers Scripts Edit, D1 Edit, W
 KV Storage Edit, Account Settings Read; User → User Details Read, Memberships Read.
 Or the owner clicks the same resources in the dashboard following the stage PR.
 
-Deploys: the Worker deploys through Workers Builds from this repo (owner connects it
-once). D1 migrations: run by Claude with the token, or by the build command if the
-Builds token gets D1 Edit; decided in stage 8.
+Deploys (decided in stage 8): `npm run worker:deploy` applies pending D1 migrations,
+then deploys the Worker. Claude runs it from a Claude Code session with the owner's
+token after a merge that changes `worker/`. Workers Builds can replace this later; its
+token then needs D1 Edit for the migrations.
 
 Free tier (per day unless noted): Workers 100'000 requests, 10 ms CPU per request;
 D1 5 million rows read, 100'000 rows written, 500 MB per database; KV 100'000 reads,
@@ -229,11 +233,12 @@ add again). After connecting on the web it is available in the Android app.
 ## 9. Risks and open points
 
 - **Passkeys on Workers:** `@simplewebauthn/server` lists Cloudflare Workers as
-  compatible but not actively supported; CPU time per verification on the free plan is
-  unverified. Stage 8 starts with a spike; fallback in §3.
-- **CIMD metadata:** whether `workers-oauth-provider` advertises
-  `token_endpoint_auth_methods_supported: ["none"]` is unverified; claude.ai falls back
-  to DCR otherwise, which is enabled too. Check the live metadata in stage 8.
+  compatible but not actively supported. It works in local workerd without
+  `nodejs_compat` (stage 8). CPU time per verification on the free plan is checked
+  after the first deploy (Workers observability).
+- **CIMD metadata:** resolved in stage 8. The authorization server metadata lists
+  `client_id_metadata_document_supported: true` and `"none"` among the token endpoint
+  auth methods; DCR at `/oauth/register` stays enabled as a fallback.
 - **Sync conflicts:** last writer wins per row; editing the same set on two devices
   while offline keeps the later edit. Acceptable for one user; drafts avoid conflicts
   with Claude's writes.

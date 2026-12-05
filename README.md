@@ -28,11 +28,12 @@ npm run preview
 
 | Command                | What it checks                                         |
 | ---------------------- | ------------------------------------------------------ |
-| `npm run typecheck`    | Strict TypeScript for the app and the e2e tests        |
+| `npm run typecheck`    | Strict TypeScript for the app, the e2e tests and the Worker |
 | `npm run lint`         | ESLint (TypeScript and React hooks rules)              |
 | `npm run format:check` | Prettier formatting                                    |
 | `npm test`             | Vitest unit tests (`src/**/*.test.ts`)                 |
 | `npm run test:e2e`     | Playwright against `dist/` (run `npm run build` first) |
+| `npm run test:worker`  | Playwright against the API Worker in local `wrangler dev` |
 
 GitHub Actions (`.github/workflows/ci.yml`) runs all of them on every pull request
 and on pushes to `main`. Locally, Playwright needs a Chromium build
@@ -84,6 +85,13 @@ Real export and backup files are git-ignored; never commit them.
   `404.html` is needed. Cloudflare's default `max-age=0, must-revalidate` for
   `index.html` and `sw.js` makes updates arrive on the next start.
 - Keep the hostname stable: device data and the OpenRouter login are bound to it.
+
+**API Worker** (`worker/`, plan in `docs/CONNECTOR-PLAN.md`): Cloudflare Worker
+`trainingsplan-api` with D1 (`trainingsplan`) and KV (`OAUTH_KV`). Secret
+`SETUP_TOKEN` (first passkey only). `npm run worker:deploy` applies D1 migrations and
+deploys; it needs a Cloudflare API token. The passkey is registered once at
+`https://<worker host>/setup`; the recovery code shown there is the only way back
+after losing the phone.
 
 **GitHub Pages** still serves the old app at
 <https://joschachristen.github.io/trainingsplan-app/> from the `legacy-pages` branch
