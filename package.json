@@ -9,14 +9,19 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "typecheck": "tsc -b && tsc -p e2e --noEmit",
+    "typecheck": "tsc -b && tsc -p e2e --noEmit && tsc -p worker",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "test:worker": "playwright test --config playwright.worker.config.ts",
+    "worker:test-server": "rm -rf .wrangler/e2e && wrangler d1 migrations apply DB --local --config worker/wrangler.jsonc --persist-to .wrangler/e2e && wrangler dev --config worker/wrangler.jsonc --port 8787 --ip 127.0.0.1 --persist-to .wrangler/e2e --var PUBLIC_ORIGIN:http://localhost:8787 --var SETUP_TOKEN:test-setup-token",
+    "worker:deploy": "wrangler d1 migrations apply DB --remote --config worker/wrangler.jsonc && wrangler deploy --config worker/wrangler.jsonc"
   },
   "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.0",
     "@fontsource/barlow": "^5.2.0",
     "@fontsource/barlow-condensed": "^5.2.0",
+    "@simplewebauthn/server": "^14.1.0",
     "dexie": "^4.2.0",
     "dexie-react-hooks": "^4.2.0",
     "lucide-react": "^0.468.0",
@@ -42,7 +47,8 @@
     "typescript-eslint": "^8.72.1",
     "vite": "^7.2.0",
     "vite-plugin-pwa": "^1.1.0",
-    "vitest": "^4.0.0"
+    "vitest": "^4.0.0",
+    "wrangler": "^4.171.0"
   },
   "engines": {
     "node": ">=22.12"

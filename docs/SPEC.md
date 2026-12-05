@@ -454,6 +454,9 @@ SPA routing: Pages serves `index.html` for unknown paths when no `404.html` exis
 If Cloudflare only offers Workers for new projects, use Workers static assets with
 `not_found_handling = "single-page-application"` in `wrangler.toml`.
 
+The API Worker (`worker/`, `docs/CONNECTOR-PLAN.md`) runs separately on its own
+workers.dev host with D1 and KV. Until stage 9 the app does not talk to it.
+
 ## 9. Out of scope (for now)
 
 Multi-user, cloud sync, Apple Health / Google Fit, Apple Watch, light theme,
