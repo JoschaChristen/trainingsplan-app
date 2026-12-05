@@ -1349,3 +1349,17 @@ ul {
   flex-direction: column;
   gap: 10px;
 }
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.profile-item .text-button {
+  align-self: flex-start;
+}
+.day-chips button {
+  min-width: 48px;
+  padding: 8px 10px;
+}

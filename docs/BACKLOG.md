@@ -36,9 +36,8 @@ per branch + PR, in this order.
 
 | Item | Status | Notes |
 | ---- | ------ | ----- |
-| Stage 7: athlete profile (local, backup, OpenRouter inputs) | open | |
 | Stage 8: API Worker, D1/KV, passkey login, OAuth | open | Starts with a passkey spike; needs a Cloudflare token or dashboard steps from the owner |
-| Stage 9: sync (Dexie v3 outbox, `/api/sync`, first sync) | open | |
+| Stage 9: sync (Dexie v4 outbox, `/api/sync`, first sync) | open | |
 | Stage 10: MCP read tools, connector in claude.ai | open | Owner adds the connector in the Team org settings |
 | Stage 11: drafts from Claude, draft inbox in the app | open | |
 
@@ -53,6 +52,7 @@ per branch + PR, in this order.
 
 | Item | Done | Notes |
 | ---- | ---- | ----- |
+| Stage 7: athlete profile (`/profile`, Dexie v3, backup, OpenRouter inputs) | 28.11.2026 | Branch `ccr-3627a771-54ozvp` |
 | Behaviour decisions (owner chose variant A for all) | 07.11.2026 | Branch `claude/behaviour-decisions`: "Tag X trainieren" asks when a session runs; copy-forward skips deload weeks; a %-cell without 1RM no longer blocks the session; no legacy "ersetzen" (doc fixed) |
 | `useAction` error notice tested; AI cycle plans remapped when merging a backup | 07.11.2026 | Branch `claude/behaviour-decisions` |
 | Compare repeated blocks: tab «Blöcke» on Fortschritt | 07.11.2026 | Branch `ccr-492a7b85-yrxhrt` |
